@@ -1,0 +1,13 @@
+<%- include("./partials/header.ejs"); -%>
+
+<form action="/editcom" method="post" class="edit">
+    <input type="hidden" name="id" value="<%= book.id %>">
+    <input type="text" name="title" placeholder="Book Name">
+    <input type="number" name="isbn" placeholder="ISBN Number">
+    <input type="text" name="description" placeholder="Describe">
+    <input type="text" name="personal_notes" placeholder="Your Opinion">
+    <input type="number" name="rating" placeholder="Rate It Out Of 10" min="1" max="10">
+    <button type="submit">Complete</button>
+</form>
+
+ <%- include("./partials/footer.ejs"); -%>

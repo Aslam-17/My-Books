@@ -1,0 +1,51 @@
+<%- include("./partials/header.ejs"); -%>
+    <div>
+        <div class="album py-5 bg-body-tertiary">
+            <div class="container">
+                <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
+
+                    <% for (let i=0 ; i<locals.books.length ; i++){%>
+                        <div class="col books">
+                            <div class="card shadow-sm">
+                                <img src="https://covers.openlibrary.org/b/isbn/<%=locals.books[i].isbn%>-L.jpg"
+                                    class="card-img-top" height="500" alt="Book cover"
+                                    onerror="this.src='/images/no-cover.png'">
+                                <div class="card-body">
+                                    <p class="card-text"><%=locals.books[i].description %></p>
+                                    <p class="card-text">Rating: <%=locals.books[i].rating %>/10</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="btn-group">
+                                            
+                                            <a href="/edit?id=<%= locals.books[i].id %>" class="btn btn-sm btn-outline-secondary">Edit</a>
+                                            <a href="/notes?id=<%= locals.books[i].id %>" class="btn btn-sm btn-outline-secondary">Personal Notes</a>
+                                            <a href="/delete?id=<%= locals.books[i].id %>" class="btn btn-sm btn-outline-secondary">Delete</a>
+                                        </div>
+                                        <small class="text-body-secondary"></small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <% } %>
+                        <div class="col add">
+                            <div class="card shadow-sm">
+                                
+                                <div class="card-body">
+                                    
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="btn-group">
+                                            
+                                            <a href="/add" class="btn btn-sm btn-outline-secondary">add</a>
+                                            
+                                        </div>
+                                        <small class="text-body-secondary"></small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <%- include("./partials/footer.ejs"); -%>
